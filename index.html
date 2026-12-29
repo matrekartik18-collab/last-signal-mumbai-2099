@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1,
+        maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#071326">
+    <meta name="description" content="LAST SIGNAL: MUMBAI 2099 — a cinematic sci-fi exploration adventure through five chapters of memory, mystery and choice.">
+    <meta name="color-scheme" content="dark">
+    <title>LAST SIGNAL: MUMBAI 2099 — ULTIMATE CINEMATIC EDITION</title>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <section id="bootScreen" aria-label="LAST SIGNAL cinematic introduction">
+        <div class="intro-grid" aria-hidden="true"></div>
+        <div class="intro-scanline" aria-hidden="true"></div>
+        <div class="intro-shell">
+            <div class="intro-topline">
+                <span>MUMBAI TRANSIT AUTHORITY / ARCHIVE 07</span>
+                <span id="introCounter">BOOT SEQUENCE 01 / 05</span>
+            </div>
+            <div class="intro-brand">LS<span>·</span>2099</div>
+            <div class="intro-core-row">
+                <div class="boot-ring" aria-hidden="true"><span></span></div>
+                <div class="intro-core-status">
+                    <span class="intro-live-dot"></span>
+                    <span id="introCoreStatus">MEMORY CORE: OFFLINE</span>
+                </div>
+            </div>
+            <div id="introCopy" class="intro-copy">
+                <p id="introKicker" class="intro-kicker">ARCHIVE 07 / SYSTEM INITIALISATION</p>
+                <h2 id="introTitle">ESTABLISHING SIGNAL</h2>
+                <p id="introSubtitle">Reconstructing the last transmission from Mumbai.</p>
+            </div>
+            <div id="introDiagnostics" class="intro-diagnostics" aria-live="polite">
+                <span>MEMORY ARRAY <b>WAITING</b></span>
+                <span>TRANSIT GRID <b>OFFLINE</b></span>
+                <span>NIVA LINK <b>SEARCHING</b></span>
+            </div>
+            <div id="introNiva" class="intro-niva" hidden>
+                <div class="niva-orbit"><span></span><i></i><b></b></div>
+                <div><strong>NIVA / MEMORY COMPANION</strong><p>“Aarav… if you can hear this, the signal survived.”</p></div>
+            </div>
+            <div class="intro-progress"><span id="introProgressFill"></span></div>
+            <div class="intro-footer">
+                <span>2099 · MUMBAI · THE LAST SIGNAL</span>
+                <button id="skipIntro" type="button">SKIP INTRO <span>↗</span></button>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" hidden>
+        <div class="menu-content">
+            <div class="eyebrow">MUMBAI TRANSIT AUTHORITY / ARCHIVE 07</div>
+            <h1>LAST<br><span>SIGNAL</span></h1>
+            <div class="subtitle">MUMBAI 2099</div>
+            <div class="divider"></div>
+            <p class="description">Some memories refuse to disappear.</p>
+
+            <button id="start" class="primary">CONTINUE</button>
+            <button id="newGame">NEW GAME</button>
+            <button id="restart" hidden>RESTART CHAPTER</button>
+            <p class="menu-save-note">CONTINUE resumes this browser session. NEW GAME resets the five-chapter story.</p>
+
+            <details>
+                <summary>SETTINGS</summary>
+                <label>
+                    Camera distance
+                    <input id="zoom" type="range" min="2.5" max="9" value="5" step="0.5">
+                </label>
+                <section class="audio-settings" aria-labelledby="audioSettingsTitle">
+                    <div class="settings-section-heading">
+                        <span class="settings-kicker">SYSTEM / SOUND ENGINE</span>
+                        <h3 id="audioSettingsTitle">AUDIO SETTINGS</h3>
+                    </div>
+                    <div class="audio-settings-grid">
+                        <label class="audio-slider-row" for="audioMaster">
+                            <span>MASTER VOLUME <output id="audioMasterValue" for="audioMaster">80%</output></span>
+                            <input id="audioMaster" type="range" min="0" max="100" value="80" step="1">
+                        </label>
+                        <label class="audio-slider-row" for="audioMusic">
+                            <span>MUSIC VOLUME <output id="audioMusicValue" for="audioMusic">45%</output></span>
+                            <input id="audioMusic" type="range" min="0" max="100" value="45" step="1">
+                        </label>
+                        <label class="audio-slider-row" for="audioBgm">
+                            <span>CINEMATIC BGM <output id="audioBgmValue" for="audioBgm">55%</output></span>
+                            <input id="audioBgm" type="range" min="0" max="100" value="55" step="1">
+                        </label>
+                        <label class="audio-slider-row" for="audioSfx">
+                            <span>SOUND EFFECTS <output id="audioSfxValue" for="audioSfx">70%</output></span>
+                            <input id="audioSfx" type="range" min="0" max="100" value="70" step="1">
+                        </label>
+                        <label class="audio-slider-row" for="audioAmbient">
+                            <span>AMBIENT AUDIO <output id="audioAmbientValue" for="audioAmbient">42%</output></span>
+                            <input id="audioAmbient" type="range" min="0" max="100" value="42" step="1">
+                        </label>
+                        <label class="audio-slider-row" for="audioDialogue">
+                            <span>DIALOGUE VOLUME <output id="audioDialogueValue" for="audioDialogue">85%</output></span>
+                            <input id="audioDialogue" type="range" min="0" max="100" value="85" step="1">
+                        </label>
+                    </div>
+                    <div class="audio-settings-actions">
+                        <label class="audio-toggle" for="audioMute">
+                            <input id="audioMute" type="checkbox">
+                            <span>AUDIO MUTE</span>
+                        </label>
+                        <label class="audio-toggle" for="audioVoiceEnabled">
+                            <input id="audioVoiceEnabled" type="checkbox" checked>
+                            <span>NIVA SYSTEM VOICE</span>
+                        </label>
+                        <button id="restoreAudioDefaults" type="button">RESTORE AUDIO DEFAULTS</button>
+                    </div>
+                    <p id="audioStatus" class="audio-status" aria-live="polite">Procedural audio is generated locally. NIVA voice uses the browser's built-in speech engine when available.</p>
+                </section>
+                <label class="quality-setting">
+                    Graphics quality
+                    <select id="graphicsQuality" aria-label="Graphics quality">
+                        <option value="performance">Performance</option>
+                        <option value="high" selected>High</option>
+                        <option value="cinematic">Cinematic</option>
+                    </select>
+                </label>
+                <p class="quality-note">Cinematic mode enables higher resolution shadows and extra atmosphere. Use High for a smoother frame rate.</p>
+            </details>
+
+            <details>
+                <summary>CONTROLS</summary>
+                <div class="instructions">
+                    WASD / ARROW KEYS - Move<br>
+                    SHIFT - Sprint<br>
+                    SPACE - Jump<br>
+                    MOUSE - Rotate camera<br>
+                    SCROLL - Camera distance<br>
+                    Q - Signal scanner<br>
+                    R - Memory Echo<br>
+                    E - Interact<br>
+                    ESC - Pause<br><br>
+                    Mobile: Left joystick to move.
+                    Drag the right side to look around. Use RUN, JUMP, SCAN, ECHO and INTERACT buttons.
+                </div>
+            </details>
+
+            <div class="version">ULTIMATE CINEMATIC EDITION / CHAPTERS 01–05</div>
+        </div>
+    </section>
+
+    <section id="hud" hidden>
+        <div class="location">
+            <small id="sector">SECTOR 00</small>
+            <strong id="locationName">PLATFORM ZERO</strong>
+        </div>
+        <div id="status"></div>
+        <div id="progress">FRAGMENTS RECOVERED: 0/5</div>
+        <div id="stageProgress">STAGE SYSTEMS: 0/3</div>
+        <div id="secretProgress">WITNESS ECHOES: 0/4</div>
+
+        <div id="mission">
+            <small>CURRENT OBJECTIVE</small>
+            <div id="objective"></div>
+        </div>
+
+        <div id="reticle">+</div>
+        <div id="voice"></div>
+        <div id="prompt"></div>
+        <button id="pause" aria-label="Pause">II</button>
+
+        <div class="desktop-help">
+            WASD MOVE · SHIFT RUN · SPACE JUMP · Q SCAN · R ECHO · E INTERACT
+        </div>
+        <div class="scanner-overlay"></div>
+    </section>
+
+    <section id="transition" hidden>
+        <div class="transition-content">
+            <div class="eyebrow">MUMBAI TRANSIT AUTHORITY</div>
+            <h2 id="transitionTitle">CHANGING SECTOR</h2>
+            <div class="transition-line"></div>
+            <p id="transitionSubtitle">SIGNAL CONNECTION ESTABLISHED</p>
+            <button id="transitionAction" hidden>CONTINUE</button>
+        </div>
+    </section>
+
+    <!-- Stage 2 relay puzzle. Preserved so its original 427 solution remains intact. -->
+    <section id="puzzle" hidden>
+        <div class="puzzle-card">
+            <div class="eyebrow">RAILWAY CONTROL AUTHORITY / ARCHIVE 07</div>
+            <h2>RELAY RESTORATION</h2>
+            <p id="puzzleDescription">
+                Reconstruct the relay sequence using evidence from both timelines.
+            </p>
+            <div class="clue-status">
+                <span id="presentClue">PRESENT CLUE: LOCKED</span>
+                <span id="pastClue">PAST CLUE: LOCKED</span>
+            </div>
+            <div class="sequence">
+                <button class="digit" data-digit="0">1</button>
+                <button class="digit" data-digit="1">1</button>
+                <button class="digit" data-digit="2">1</button>
+            </div>
+            <p class="puzzle-hint">Select each relay number, then submit.</p>
+            <button id="submitPuzzle" class="primary">RESTORE RELAY</button>
+            <button id="closePuzzle">CLOSE</button>
+            <div id="puzzleFeedback"></div>
+        </div>
+    </section>
+
+    <!-- Shared Stage 3 puzzle interface. Each puzzle has its own clues and validation. -->
+    <section id="stage3Puzzle" hidden>
+        <div class="stage3-puzzle-card">
+            <div class="eyebrow">UNDERWATER COMMUNICATION AUTHORITY / NODE 03</div>
+            <h2 id="stage3PuzzleTitle">SYSTEM RESTORATION</h2>
+            <p id="stage3PuzzleDescription"></p>
+
+            <div class="stage3-clues">
+                <span id="stage3ClueA">PRESENT RECORD: NOT FOUND</span>
+                <span id="stage3ClueB">MEMORY RECORD: NOT FOUND</span>
+            </div>
+
+            <div id="stage3DigitControls" class="sequence stage3-digit-controls" hidden>
+                <button class="stage3-digit" data-stage3-digit="0">1</button>
+                <button class="stage3-digit" data-stage3-digit="1">1</button>
+                <button class="stage3-digit" data-stage3-digit="2">1</button>
+            </div>
+
+            <div id="stage3SignalControls" class="stage3-signal-controls" hidden>
+                <div class="signal-entry-label">ENTERED CARRIER PATTERN</div>
+                <div id="signalEntry" class="signal-entry">_  _  _  _</div>
+                <div class="signal-options">
+                    <button class="signal-symbol" data-symbol="TIDE">TIDE</button>
+                    <button class="signal-symbol" data-symbol="BEACON">BEACON</button>
+                    <button class="signal-symbol" data-symbol="ECHO">ECHO</button>
+                    <button class="signal-symbol" data-symbol="FLARE">FLARE</button>
+                </div>
+                <button id="resetSignalInput" class="secondary-action">RESET PATTERN</button>
+            </div>
+
+            <p id="stage3PuzzleHint" class="puzzle-hint"></p>
+            <button id="stage3PuzzleSubmit" class="primary">SUBMIT SEQUENCE</button>
+            <button id="stage3PuzzleClose" class="secondary-action">CLOSE</button>
+            <div id="stage3PuzzleFeedback"></div>
+        </div>
+    </section>
+
+
+    <!-- Stage 4: Memory Lab puzzle interface. Kept separate from earlier puzzle panels. -->
+    <section id="stage4Puzzle" hidden>
+        <div class="stage4-puzzle-card">
+            <div class="eyebrow">MEMORY RESEARCH AUTHORITY / LAB 04</div>
+            <h2 id="stage4PuzzleTitle">LAB SYSTEM RESTORATION</h2>
+            <p id="stage4PuzzleDescription"></p>
+
+            <div class="stage4-clues">
+                <span id="stage4ClueA">PRESENT RECORD: NOT FOUND</span>
+                <span id="stage4ClueB">MEMORY RECORD: NOT FOUND</span>
+            </div>
+
+            <div id="stage4DigitControls" class="sequence stage4-digit-controls" hidden>
+                <button class="stage4-digit" data-stage4-digit="0">1</button>
+                <button class="stage4-digit" data-stage4-digit="1">1</button>
+                <button class="stage4-digit" data-stage4-digit="2">1</button>
+            </div>
+
+            <div id="stage4MemoryControls" class="stage4-memory-controls" hidden>
+                <div class="signal-entry-label">RECONSTRUCTED MEMORY ORDER</div>
+                <div id="stage4MemoryEntry" class="signal-entry">_ / _ / _ / _</div>
+                <div class="stage4-memory-options">
+                    <button class="stage4-memory-symbol" data-memory="ORIGIN">ORIGIN</button>
+                    <button class="stage4-memory-symbol" data-memory="VOICE">VOICE</button>
+                    <button class="stage4-memory-symbol" data-memory="PURPOSE">PURPOSE</button>
+                    <button class="stage4-memory-symbol" data-memory="SHADOW">SHADOW</button>
+                </div>
+                <button id="stage4ResetMemory" class="secondary-action">RESET MEMORY ORDER</button>
+            </div>
+
+            <p id="stage4PuzzleHint" class="puzzle-hint"></p>
+            <button id="stage4PuzzleSubmit" class="primary">SUBMIT CONFIGURATION</button>
+            <button id="stage4PuzzleClose" class="secondary-action">CLOSE</button>
+            <div id="stage4PuzzleFeedback"></div>
+        </div>
+    </section>
+
+    <!-- Stage 5: final tower restoration, message and Nexus authorisation puzzles. -->
+    <section id="stage5Puzzle" hidden>
+        <div class="stage5-puzzle-card">
+            <div class="eyebrow">NEXUS TOWER AUTHORITY / FINAL CHAPTER</div>
+            <h2 id="stage5PuzzleTitle">NEXUS SYSTEM RESTORATION</h2>
+            <p id="stage5PuzzleDescription"></p>
+            <div class="stage5-clues">
+                <span id="stage5ClueA">PRESENT RECORD: NOT FOUND</span>
+                <span id="stage5ClueB">MEMORY RECORD: NOT FOUND</span>
+            </div>
+            <div id="stage5DigitControls" class="sequence stage5-digit-controls" hidden>
+                <button class="stage5-digit" data-stage5-digit="0">1</button>
+                <button class="stage5-digit" data-stage5-digit="1">1</button>
+                <button class="stage5-digit" data-stage5-digit="2">1</button>
+            </div>
+            <div id="stage5MessageControls" class="stage5-message-controls" hidden>
+                <div class="signal-entry-label">RECONSTRUCTED ORIGINAL MESSAGE</div>
+                <div id="stage5MessageEntry" class="signal-entry">_ / _ / _ / _</div>
+                <div class="stage5-message-options">
+                    <button class="stage5-symbol" data-stage5-symbol="HUMAN">HUMAN</button>
+                    <button class="stage5-symbol" data-stage5-symbol="MEMORY">MEMORY</button>
+                    <button class="stage5-symbol" data-stage5-symbol="CHOICE">CHOICE</button>
+                    <button class="stage5-symbol" data-stage5-symbol="RETURN">RETURN</button>
+                </div>
+                <button id="stage5ResetMessage" class="secondary-action">RESET MESSAGE</button>
+            </div>
+            <p id="stage5PuzzleHint" class="puzzle-hint"></p>
+            <button id="stage5PuzzleSubmit" class="primary">SUBMIT SEQUENCE</button>
+            <button id="stage5PuzzleClose" class="secondary-action">CLOSE</button>
+            <div id="stage5PuzzleFeedback"></div>
+        </div>
+    </section>
+
+    <!-- Final player decision. The secret ending appears only after all optional witness echoes. -->
+    <section id="finalDecision" hidden>
+        <div class="decision-card">
+            <div class="eyebrow">NEXUS CORE / FINAL AUTHORISATION</div>
+            <h2>THE FUTURE OF HUMAN MEMORY</h2>
+            <p id="finalDecisionNarrative"></p>
+            <div class="decision-options">
+                <button id="endingPreserve" class="decision-choice">
+                    <strong>ENDING A — PRESERVE HUMANITY</strong>
+                    <span>Restore the memories through a distributed archive controlled by the people. The city keeps its history, without one central authority deciding what may be remembered.</span>
+                </button>
+                <button id="endingRelease" class="decision-choice">
+                    <strong>ENDING B — A NEW BEGINNING</strong>
+                    <span>Release the stored memories from the Nexus network, then shut down the central system. The signal ends and humanity chooses its future without a central memory network.</span>
+                </button>
+                <button id="endingSecret" class="decision-choice secret-choice" hidden>
+                    <strong>SECRET ENDING — BEYOND 2099</strong>
+                    <span>Open the independent witness network discovered through all four hidden Echo memories and the secret archive file.</span>
+                </button>
+            </div>
+            <div id="endingConfirm" class="ending-confirm" hidden>
+                <p id="endingConfirmText">Confirm this decision? It determines the ending for this playthrough.</p>
+                <div class="ending-confirm-actions">
+                    <button id="confirmEnding" class="primary">CONFIRM FINAL CHOICE</button>
+                    <button id="cancelEnding" class="secondary-action">RETURN TO CHOICES</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final cinematic ending and fragment archive. -->
+    <section id="finalEnding" hidden>
+        <div class="ending-card">
+            <div class="eyebrow">LAST SIGNAL: MUMBAI 2099</div>
+            <div class="ending-fragment">FRAGMENT 05 / THE LAST SIGNAL</div>
+            <h2 id="finalEndingTitle">THE END</h2>
+            <p id="finalEndingSubtitle"></p>
+            <div class="ending-line"></div>
+            <p id="finalEndingStory"></p>
+            <p id="finalEndingNiva" class="ending-niva"></p>
+            <div id="endingFragmentNotice" class="ending-fragment-notice"></div>
+            <div id="endingHistoryNotice" class="ending-history-notice">ENDINGS DISCOVERED: 0/3</div>
+            <button id="viewFragments" class="secondary-action">VIEW COLLECTED FRAGMENTS</button>
+            <div id="fragmentCollection" hidden>
+                <h3>THE FIVE FRAGMENTS</h3>
+                <ol id="fragmentCollectionList"></ol>
+            </div>
+            <div class="ending-actions">
+                <button id="replayStage5" class="primary">REPLAY STAGE 5</button>
+                <button id="replayGame" class="secondary-action">REPLAY FULL GAME</button>
+                <button id="mainMenu" class="secondary-action">RETURN TO MAIN MENU</button>
+            </div>
+            <div class="credits-line">A STORY OF MEMORY · CHOICE · AND THE SIGNAL THAT REMAINS</div>
+            <h3 class="the-end-label">THE END</h3>
+        </div>
+    </section>
+
+    <section id="touch" hidden aria-label="Touchscreen game controls">
+        <div id="lookZone" class="look-zone" aria-label="Drag to rotate camera"></div>
+        <div id="orientationHint" class="orientation-hint">LANDSCAPE MODE RECOMMENDED</div>
+        <div id="pad" aria-label="Movement joystick"><div id="knob"></div></div>
+        <div class="actions">
+            <button data-key="KeyQ" aria-label="Toggle signal scanner">SCAN</button>
+            <button data-key="KeyR" aria-label="Toggle Memory Echo">ECHO</button>
+            <button data-key="ShiftLeft" aria-label="Hold to sprint">RUN</button>
+            <button data-key="Space" aria-label="Jump">JUMP</button>
+            <button data-key="KeyE" class="interact" aria-label="Interact">E</button>
+        </div>
+    </section>
+
+    <noscript>JavaScript is required to play LAST SIGNAL.</noscript>
+    <script type="module" src="./game.js"></script>
+</body>
+</html>
+
+
+
+
